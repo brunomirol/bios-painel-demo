@@ -155,12 +155,12 @@ function desenhar() {
 const BASES = { sat: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagens © Esri'], mapa: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap'] };
 let MAP = null, camada = null, base = null, baseAtual = 'sat', exemplo = false, semFundo = false, usinaMk = null;
 // Posição aproximada de cada usina (marca a barragem no mapa). Ajuste quando a Bios confirmar.
-const POS_USINA = { 'UHE Funil': [-22.5287, -44.568] };
+const POS_USINA = { 'UHE Funil': [-21.1429, -45.0361] }; // UHE Funil, Rio Grande (MG)
 $('fBase').innerHTML = [['sat', 'Satélite'], ['mapa', 'Mapa']].map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('') + '<button type="button" data-v="ex">Ver exemplo</button>';
 $('fBase').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'ex') exemplo = !exemplo; else baseAtual = b.dataset.v; desenhar(); };
 function pontosExemplo() {
   // Exemplo simulado perto da UHE Funil, só para ver o mapa enquanto não há registros com GPS.
-  const P = [[-22.5305, -44.5672, 'Jusante', 64], [-22.5318, -44.5651, 'Jusante', 21], [-22.5262, -44.5735, 'Montante', 12], [-22.5296, -44.5690, 'STP', 37]];
+  const P = [[-21.1440, -45.0335, 'Jusante', 64], [-21.1452, -45.0318, 'Jusante', 21], [-21.1415, -45.0390, 'Montante', 12], [-21.1433, -45.0352, 'STP', 37]];
   return P.map(([la, lo, nome, n]) => ({ la, lo, n, b: n * 850, dias: new Set([0]), esp: { 'Prochilodus lineatus': Math.ceil(n / 2), 'Leporinus friderici': Math.floor(n / 2) }, nome }));
 }
 function mapa(I) {
@@ -184,7 +184,7 @@ function mapa(I) {
     : 'Os registros feitos no app a partir da versão 0.3.0 gravam a posição GPS. O histórico 2021 a 2026 não tem coordenadas.';
   $('mapaMsg').textContent = ex ? 'Exemplo simulado, não são dados reais.' : G.size ? (sem ? `${fmt(sem)} registros sem GPS ficam de fora.` : '') : 'Nenhum registro com GPS neste filtro.';
   if (!window.L) { $('mapa').textContent = 'O mapa não carregou (sem internet).'; return; }
-  if (!MAP) { MAP = L.map('mapa', { scrollWheelZoom: false, attributionControl: true }).setView([-22.53, -44.57], 14); }
+  if (!MAP) { MAP = L.map('mapa', { scrollWheelZoom: false, attributionControl: true }).setView(POS_USINA['UHE Funil'], 14); }
   if (base !== baseAtual) {
     MAP.eachLayer(l => l instanceof L.TileLayer && MAP.removeLayer(l));
     // Se o fundo não carregar (a prévia do Claude bloqueia imagens de outros sites), avisa e mostra uma grade.

@@ -1,5 +1,7 @@
-# Painel de campo Bios · demonstração
+# Bios Soluções Ambientais · demonstração
 
-Versão pública do painel de campo da Bios Soluções Ambientais com **dados fictícios** (6 meses simulados). Não contém dados reais.
+Publicado em https://brunomirol.github.io/bios-painel-demo/
 
-Gerada a partir de `dashboard/` do repositório bios-campo (`node dashboard/scripts/demo-page.mjs`). Para atualizar, copie `demo.html` (como `index.html`), `painel.js`, `normalizar.js`, `vendor/`, `marca/` e `dados/demo-6meses.json` e `dados/especies.json`.
+- Raiz: site novo da Bios (cópia de `site/` do bios-campo, sem o CNAME do domínio final).
+- `painel/`: painel de campo com **dados fictícios** (6 meses simulados). Não contém dados reais.
+  Gerado a partir de `dashboard/` do bios-campo (`node dashboard/scripts/demo-page.mjs`, que cria `demo.html`).
