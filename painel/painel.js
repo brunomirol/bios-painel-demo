@@ -160,7 +160,7 @@ $('fBase').innerHTML = [['sat', 'Satélite'], ['mapa', 'Mapa']].map(([v, t]) => 
 $('fBase').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'ex') exemplo = !exemplo; else baseAtual = b.dataset.v; desenhar(); };
 function pontosExemplo() {
   // Exemplo simulado perto da UHE Funil, só para ver o mapa enquanto não há registros com GPS.
-  const P = [[-21.1440, -45.0335, 'Jusante', 64], [-21.1452, -45.0318, 'Jusante', 21], [-21.1415, -45.0390, 'Montante', 12], [-21.1433, -45.0352, 'STP', 37]];
+  const P = [[-21.1433, -45.0385, 'Jusante', 64], [-21.1441, -45.0404, 'Jusante', 21], [-21.1419, -45.0343, 'Montante', 12], [-21.1430, -45.0364, 'STP', 37]];
   return P.map(([la, lo, nome, n]) => ({ la, lo, n, b: n * 850, dias: new Set([0]), esp: { 'Prochilodus lineatus': Math.ceil(n / 2), 'Leporinus friderici': Math.floor(n / 2) }, nome }));
 }
 function mapa(I) {
