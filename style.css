@@ -91,6 +91,8 @@ section.bloco{padding:clamp(56px,8vw,104px) 0}
 /* clientes */
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:32px;padding:0;list-style:none}
 .logos li{border:1px solid var(--linha);border-radius:16px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:500;color:var(--escuro)}
+.logos li.com-logo{background:#fff}
+.logos img{max-height:56px;max-width:85%;width:auto;height:auto;object-fit:contain}
 .nota{font-size:14px;color:var(--cinza);margin-top:14px}
 
 /* chamada */

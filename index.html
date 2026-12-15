@@ -148,8 +148,7 @@
     <h2>Quem já confiou na Bios</h2>
     <p class="intro">Atendemos indústrias, geradoras de energia, mineradoras, construtoras e órgãos públicos cujas atividades se relacionam com os ecossistemas terrestres e aquáticos.</p>
     <ul class="logos" id="logos"></ul>
-    <p class="nota">Os logotipos dos clientes entram aqui na versão final.</p>
-  </div>
+      </div>
 </section>
 
 <section class="chamada">
@@ -237,8 +236,15 @@
   document.getElementById('passos').innerHTML = passos.map((p,i) =>
     `<div class="passo"><b>${i+1}</b><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 
-  const clientes = ['Norte Energia','UHE Santo Antônio','Aliança Energia','Cemig','UHE Teles Pires','Vale','Serra do Facão','CEB','CCBE','UHE Retiro Baixo','Conteminas','Mendes Júnior','AES Tietê','Alstom','UHE Baguari'];
-  document.getElementById('logos').innerHTML = clientes.map(c => `<li>${c}</li>`).join('');
+  // [nome, logo em assets/clientes/ ou '' para mostrar só o nome]
+  const clientes = [
+    ['Cemig','cemig.webp'],['Copel','copel.webp'],['Axia Energia','axia.webp'],['AES Tietê','aes.webp'],
+    ['Alstom','alstom.webp'],['CEB','ceb.webp'],['Norte Energia',''],['UHE Santo Antônio',''],
+    ['Aliança Energia',''],['UHE Teles Pires',''],['Serra do Facão',''],['CCBE',''],
+    ['UHE Retiro Baixo',''],['UHE Baguari','']
+  ];
+  document.getElementById('logos').innerHTML = clientes.map(([n,l]) =>
+    l ? `<li class="com-logo"><img src="assets/clientes/${l}" alt="${n}" loading="lazy"></li>` : `<li>${n}</li>`).join('');
 
   const ufs = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
   document.getElementById('uf').insertAdjacentHTML('beforeend', ufs.map(u => `<option>${u}</option>`).join(''));
